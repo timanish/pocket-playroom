@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Playroom</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  html, body { margin: 0; height: 100%; background: #cfe6ff; font-family: system-ui, sans-serif; overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #ui { position: fixed; left: 0; right: 0; bottom: 7%; text-align: center; }
+  #play { width: 190px; height: 190px; border-radius: 50%; border: 10px solid #fff; background: #e5383b; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+  #play::after { content: ''; display: inline-block; margin-left: 18px; border-style: solid; border-width: 44px 0 44px 76px; border-color: transparent transparent transparent #fff; }
+  #msg { color: #123; margin-top: 14px; font-size: 16px; text-shadow: 0 0 4px #fff; }
+  body.vr #ui { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui"><button id="play" aria-label="Play in VR"></button><div id="msg"></div></div>
+<script>
+  window.addEventListener('error', e => { document.getElementById('msg').textContent = 'Error: ' + e.message; });
+  window.addEventListener('unhandledrejection', e => { document.getElementById('msg').textContent = 'Error: ' + (e.reason && e.reason.message || e.reason); });
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Pocket Playroom",
+  "short_name": "Playroom",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#cfe6ff",
+  "theme_color": "#e5383b"
+}
