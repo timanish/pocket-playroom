@@ -67,6 +67,45 @@ const painters = {
     poly(x, [112, 58, 150, 58, 146, 86, 116, 86], '#e5383b');
     circle(x, 120, 90, 7, '#333333'); circle(x, 142, 90, 7, '#333333');
   },
+  pick(x, w) {
+    card(x, w, '#ffb347');
+    poly(x, [114, 150, 142, 150, 148, 222, 108, 222], '#7a4a22');
+    circle(x, 128, 104, 66, '#2fa84f'); circle(x, 84, 124, 34, '#2fa84f'); circle(x, 174, 124, 34, '#2fa84f');
+    for (const [ax, ay] of [[100, 86], [152, 76], [130, 128], [180, 124], [78, 128]]) { circle(x, ax, ay, 13, '#ff3b3b'); circle(x, ax - 4, ay - 4, 4, 'rgba(255,255,255,0.6)'); }
+  },
+  dino(x, w) {
+    card(x, w, '#19b5a5');
+    const G = '#7be05a';
+    poly(x, [60, 150, 22, 176, 64, 172], G);                       // tail
+    oval(x, 110, 150, 56, 38, G);                                  // body
+    poly(x, [140, 150, 158, 78, 190, 84, 172, 160], G);            // neck
+    oval(x, 186, 76, 34, 26, G);                                   // head
+    for (const lx of [84, 128]) poly(x, [lx - 12, 170, lx + 12, 170, lx + 12, 214, lx - 12, 214], G);
+    for (const [sx, sy] of [[78, 110], [104, 104], [130, 108]]) poly(x, [sx - 11, sy + 8, sx, sy - 14, sx + 11, sy + 8], '#ffd23f');
+    circle(x, 194, 70, 8, '#ffffff'); circle(x, 196, 70, 4, '#222222');
+    line(x, [186, 88, 208, 86], 4, '#2a7a3a');
+  },
+  run(x, w) {
+    card(x, w, '#ff5d8f');
+    const W = '#ffffff';
+    circle(x, 150, 62, 22, W);
+    line(x, [146, 90, 126, 146], 18, W);                           // body
+    line(x, [142, 100, 176, 122, 196, 104], 12, W);                // front arm
+    line(x, [140, 100, 104, 108, 88, 132], 12, W);                 // back arm
+    line(x, [126, 146, 160, 172, 150, 212], 14, W);                // front leg
+    line(x, [126, 146, 96, 176, 62, 172], 14, W);                  // back leg
+    for (const ly of [84, 112, 140]) line(x, [36, ly, 66, ly], 6, '#ffd6e3');
+  },
+  up(x, w) {
+    x.clearRect(0, 0, w, w);
+    circle(x, 128, 128, 116, '#ffd23f');
+    poly(x, [128, 44, 196, 128, 154, 128, 154, 206, 102, 206, 102, 128, 60, 128], '#e5383b');
+  },
+  down(x, w) {
+    x.clearRect(0, 0, w, w);
+    circle(x, 128, 128, 116, '#ffd23f');
+    poly(x, [128, 212, 196, 128, 154, 128, 154, 50, 102, 50, 102, 128, 60, 128], '#1c7ed6');
+  },
   home(x, w) {
     card(x, w, '#e5383b');
     poly(x, [128, 52, 208, 124, 48, 124], '#ffffff');

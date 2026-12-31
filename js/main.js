@@ -6,6 +6,9 @@ import { popDebug } from './pop.js';
 import { rhythmDebug } from './rhythm.js';
 import { catchDebug } from './catch.js';
 import { rideDebug } from './ride.js';
+import { pickDebug } from './pick.js';
+import { dinoDebug } from './dino.js';
+import { runDebug } from './run.js';
 import { coasterDebug } from './coaster.js';
 
 setHomeTexture(icon('home'));
@@ -22,4 +25,4 @@ if (navigator.xr && navigator.xr.isSessionSupported) {
 // Keep a copy of the games in the browser so they open without a network connection.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-window.playroom = { E, go, debug, popDebug, rhythmDebug, catchDebug, rideDebug, coasterDebug };
+window.playroom = { E, go, debug, popDebug, rhythmDebug, catchDebug, rideDebug, coasterDebug, pickDebug, dinoDebug, runDebug };

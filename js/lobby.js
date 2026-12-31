@@ -3,10 +3,11 @@ import { E, IDENT, cube, gem, draw, drawPanel, drawPointers, m4mul, m4t, m4ts, m
 import { drawEnv, meadowTrees } from './env.js';
 import { icon } from './icons.js';
 
-const RADIUS = 2.6;
-const signs = [['pop', -54], ['rhythm', -18], ['catch', 18], ['ride', 54]].map(([name, deg]) => {
+const RADIUS = 2.8;
+const signs = ['pop', 'rhythm', 'catch', 'pick', 'dino', 'run', 'ride'].map((name, i) => {
+  const deg = -75 + i * 25;
   const a = deg * Math.PI / 180;
-  return { name, tex: icon(name), pos: [Math.sin(a) * RADIUS, 1.05, -Math.cos(a) * RADIUS], yaw: -a, size: 0.85, grow: 0, hot: false };
+  return { name, tex: icon(name), pos: [Math.sin(a) * RADIUS, 1.05, -Math.cos(a) * RADIUS], yaw: -a, size: 0.74, grow: 0, hot: false };
 });
 // The roller coaster is fast, so its sign sits behind the player and above a small child's eye line.
 signs.push({ name: 'coaster', tex: icon('coaster'), pos: [0, 1.9, 2.9], yaw: Math.PI, size: 0.7, grow: 0, hot: false });

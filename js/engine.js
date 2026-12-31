@@ -25,6 +25,7 @@ export const m4ts = (p, s) => new Float32Array([s[0], 0, 0, 0, 0, s[1], 0, 0, 0,
 export const m4t = p => m4ts(p, [1, 1, 1]);
 export function m4rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
 export function m4rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); }
+export function m4rotZ(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); }
 export function m4invRigid(m) {
   const o = new Float32Array(16);
   o[0] = m[0]; o[1] = m[4]; o[2] = m[8]; o[4] = m[1]; o[5] = m[5]; o[6] = m[9]; o[8] = m[2]; o[9] = m[6]; o[10] = m[10];
@@ -226,6 +227,10 @@ export function drawPointers(reach = 12) {
   }
 }
 
+export function drawMitts(size = 0.05) {
+  for (const h of E.hands) draw(ball, m4ts(h.pos, [size, size, size]), handColor(h));
+}
+
 // ---------------------------------------------------------------- particles
 const parts = [];
 export function burst(p, col, n = 10, speed = 2.2) {
@@ -276,7 +281,8 @@ const SCALE = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81]; // C major pentatonic
 export const scaleNote = i => SCALE[((i % SCALE.length) + SCALE.length) % SCALE.length];
 
 // ---------------------------------------------------------------- scenes
-export const E = { time: 0, dt: 0, vr: false, rig: IDENT, head: { m: IDENT, pos: [0, 1.1, 0], fwd: [0, 0, -1] }, hands: [], stars: 0, sceneName: '' };
+export const E = { time: 0, dt: 0, vr: false, rig: IDENT, head: { m: IDENT, pos: [0, 1.1, 0], fwd: [0, 0, -1] }, hands: [], stars: 0, sceneName: '',
+  ref: { head: [0, 1.1, 0], hands: [] } }; // ref: positions in the player's own play space, before any ride moves them
 try { E.stars = +localStorage.getItem('playroomStars') || 0; } catch (e) {}
 const scenes = {};
 let cur = null, celebrate = 0, homeTex = null, liftY = 0;
@@ -302,6 +308,7 @@ function useRig() {
   E.rig = liftY ? m4mul(base, m4t([0, liftY, 0])) : base;
   const hm = m4mul(E.rig, headRef);
   E.head = { m: hm, pos: [hm[12], hm[13], hm[14]], fwd: norm(xfDir(hm, [0, 0, -1])) };
+  E.ref = { head: [headRef[12], headRef[13] + liftY, headRef[14]], hands: handsRef.map(h => [h.m[12], h.m[13] + liftY, h.m[14]]) };
   E.hands = handsRef.map(h => { const m = m4mul(E.rig, h.m); return { m, pos: [m[12], m[13], m[14]], dir: norm(xfDir(m, [0, 0, -1])), src: h.src, left: h.left }; });
 }
 const homePos = () => xfPoint(E.rig, [0, 0.9, 1.7]);
@@ -416,4 +423,10 @@ export function start(firstScene) {
   requestAnimationFrame(flatFrame);
 }
 // Test hooks for driving the engine from a console.
-export const debug = { tick, look: (y, p) => { yaw = y; pitch = p; }, scenes, particles: parts };
+export const debug = {
+  tick, scenes, particles: parts,
+  look: (y, p) => { yaw = y; pitch = p; },
+  // Places the head and hands by hand, as positions in play space. Holds until the next preview frame.
+  pose: (head, hands = []) => { headRef = m4t(head); handsRef = hands.map((p, i) => ({ m: m4t(p), src: FLAT_HANDS[i], left: i === 0 })); },
+};
+const FLAT_HANDS = [{ preview: 0 }, { preview: 1 }];

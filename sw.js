@@ -1,8 +1,9 @@
 // Offline support for Pocket Playroom.
 // Files come from the network when it is reachable, which keeps the games up to date,
 // and from this cache when it is not.
-const CACHE = 'pocket-playroom-v1';
-const FILES = ['./', 'manifest.json', 'js/main.js', 'js/engine.js', 'js/env.js', 'js/icons.js', 'js/lobby.js', 'js/pop.js', 'js/rhythm.js', 'js/catch.js', 'js/ride.js', 'js/coaster.js'];
+const CACHE = 'pocket-playroom-v2';
+const FILES = ['./', 'manifest.json', 'js/main.js', 'js/engine.js', 'js/env.js', 'js/icons.js', 'js/lobby.js', 'js/pop.js', 'js/rhythm.js', 'js/catch.js', 'js/ride.js', 'js/coaster.js',
+  'js/dinos.js', 'js/pick.js', 'js/dino.js', 'js/run.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

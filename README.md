@@ -8,8 +8,13 @@ Everything is plain WebGL2 and JavaScript with no dependencies, so the whole sit
 - **Balloon Pop**: point and pull the trigger to pop balloons.
 - **Music Blocks**: touch the blocks with your glowing sticks to play a tune.
 - **Apple Catch**: catch falling apples in the baskets you hold.
+- **Apple Picking**: reach up and bend down to pick apples from the bushes, then carry them to the basket. No buttons.
+- **Dino Dash**: duck under the flying dinosaurs and hop over the little walking ones.
+- **Dino Race**: run on the spot to race a small dinosaur to the finish arch.
 - **Balloon Ride**: a slow hot-air balloon trip. Sweep your pointer over the stars to collect them.
 - **Roller Coaster**: a fast ride for older children and adults. Its sign stands behind the player.
+
+The three active games need a clear floor around the player. Nothing in them asks the player to leave the spot.
 
 A round lasts between one and two minutes and then returns to the lobby. A red house sign behind the player also leads back to the lobby.
 
